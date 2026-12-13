@@ -528,7 +528,7 @@ footer>div:nth-child(2){text-align:center}footer>div:nth-child(3){text-align:rig
 @media(max-width:600px){.c-specs{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px}.c-row,.c-row.flip{grid-template-columns:minmax(0,1fr)}.c-row.flip .c-wide{order:2}}
 
 [hidden]{display:none!important}
-.rv{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.hl .line>span{transform:none}.tags,.hero .sub{opacity:1}.rv{opacity:1;transform:none}}
 /* sb4 spacing system: 8 16 24 32 48 64 96 160 */
@@ -1692,7 +1692,7 @@ header:not(.show){background:none!important;-webkit-backdrop-filter:none!importa
 .snd.on .snd-n{display:none}
 .snd.on .snd-b{display:inline-flex}
 .snd:hover{color:var(--accent)}
-.contact .xl{margin-bottom:clamp(24px,3.5vw,56px)}</style>
+.contact .xl{margin-bottom:clamp(24px,3.5vw,56px)}@media(max-width:760px){.tn .tm-phones{aspect-ratio:auto!important;height:auto!important;justify-content:flex-start!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;padding:32px 20vw!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tn .tm-phones::-webkit-scrollbar{display:none}.tn .tm-phones .tk-phone{flex:0 0 60vw;width:60vw!important;height:auto!important;max-height:none!important;scroll-snap-align:center;--pp:6px;--pr:36px}.tn .tm-phones .tk-phone>div{width:100%!important;height:auto!important;aspect-ratio:390/844}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1864,6 +1864,7 @@ $("#grid").innerHTML=P.filter(p=>!p.wide&&!p.archived).map(p=>{const c=PCV[p.id]
   if(sk.length)sLay();
   const vsync=()=>vids.forEach(v=>{const want=on&&(v.dataset.at?+v.dataset.at==s:s>=1);if(want){if(!v.src)v.src=v.dataset.src;if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()});
   const step=()=>{s=(s+1)%d.length;el.dataset.s=s;el.querySelectorAll(`video[data-at="${s}"]`).forEach(v=>{try{v.currentTime=0}catch(e){}});vsync();clearInterval(sv);if(sk.length&&s==1)sv=setInterval(()=>{si++;sLay()},fx?2000:1400);t=setTimeout(step,d[s])};
+  {const pio=new IntersectionObserver(([e])=>{if(e.isIntersecting){vids.forEach(v=>{if(!v.src){v.preload="auto";v.src=v.dataset.src}});el.querySelectorAll("img[loading=lazy]").forEach(i=>i.loading="eager");pio.disconnect()}},{rootMargin:"1200px 0px"});pio.observe(el)}
   if(RM){el.dataset.s=1;return}
   new IntersectionObserver(([e])=>{if(e.isIntersecting&&!on){on=true;vsync();step()}else if(!e.isIntersecting&&on){on=false;clearTimeout(t);clearInterval(sv);vsync()}},{threshold:.25}).observe(el)})})();
 
@@ -1998,7 +1999,7 @@ const tkFit=()=>document.querySelectorAll(".tk-ba").forEach(b=>{b.style.setPrope
 addEventListener("resize",tkFit);new MutationObserver(()=>document.querySelector(".tk-ba")&&tkFit()).observe(document.body,{childList:true,subtree:true});
 
 /* tuski: play case videos only while visible */
-(()=>{const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload==="none"){v.preload="auto";if(v.dataset.t)v.addEventListener("loadedmetadata",()=>{v.currentTime=+v.dataset.t},{once:true});v.load()}v.play().catch(()=>{})}else v.pause()}),{rootMargin:"200px 0px"});
+(()=>{const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(v.preload==="none"){v.preload="auto";if(v.dataset.t)v.addEventListener("loadedmetadata",()=>{v.currentTime=+v.dataset.t},{once:true});v.load()}v.play().catch(()=>{})}else v.pause()}),{rootMargin:"900px 0px"});
  new MutationObserver(()=>document.querySelectorAll(".tk video:not(.tk-vo)").forEach(v=>{v.classList.add("tk-vo");vio.observe(v)})).observe(document.body,{childList:true,subtree:true})})();
 
 /* tuski: develop (dither dissolve) + csv audit, both driven by scroll */
@@ -2032,7 +2033,7 @@ setTimeout(()=>{const r=document.querySelector(".agc-rows");let G;try{G=AG}catch
  const rows=[L.filter((_,i)=>i%2==0),L.filter((_,i)=>i%2==1)];
  r.innerHTML=rows.map((row,k)=>`<div class="agc-tr${k?" r":""}">${[...row,...row].map(f=>`<i style="background-image:url('${f}')"></i>`).join("")}</div>`).join("")},0);
 /* reveals */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px 0px 0px"});
 const watch=()=>document.querySelectorAll(".rv:not(.in)").forEach(el=>io.observe(el));watch();
 
 /* scroll: work title colour + ring rotation */
@@ -2262,7 +2263,7 @@ function renderTuski(p,n){
 
  ${tx("Digital design","The product shows itself",["Score cards, CSV rows with verdicts and the API config look like the real product, on desktop and mobile."])}
 
- <div class="tn-w"><div class="tn-t tm-phones rv">${["","14","28"].map((v,i)=>`<div class="tk-phone" style="--d:${i*120}ms"><div><video src="img/tkv-mob${v}.mp4" muted loop playsinline preload="none" aria-label="Mobile version scrolling"></video></div></div>`).join("")}</div></div>
+ <div class="tn-w"><div class="tn-t tm-phones rv">${["","14","28"].map((v,i)=>`<div class="tk-phone" style="--d:${i*120}ms"><div><video src="img/tkv-mob${v}.mp4" poster="img/tkv-mob${v}.jpg" muted loop playsinline preload="none" aria-label="Mobile version scrolling"></video></div></div>`).join("")}</div></div>
 
  <div class="tn-w"><figure class="tn-t tn-mon rv" aria-label="The redesigned Tuski site on a desktop monitor"><div class="tn-mon-d"><div class="tn-mon-s"><iframe src="img/tuski-after.html?v=mon" title="Tuski site, live" scrolling="no" tabindex="-1" aria-hidden="true"></iframe></div></div><div class="tn-mon-n"></div></figure></div>
 
