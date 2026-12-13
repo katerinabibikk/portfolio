@@ -1692,7 +1692,7 @@ header:not(.show){background:none!important;-webkit-backdrop-filter:none!importa
 .snd.on .snd-n{display:none}
 .snd.on .snd-b{display:inline-flex}
 .snd:hover{color:var(--accent)}
-</style>
+.contact .xl{margin-bottom:clamp(24px,3.5vw,56px)}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -1780,7 +1780,7 @@ header:not(.show){background:none!important;-webkit-backdrop-filter:none!importa
 const $=s=>document.querySelector(s);
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const P=[
- {client:"Spendbase",head:"17,250 leads from Meta ads",tc:["#155DD3","#FFFFFF","Meta ads<br>for Spendbase"],id:"spendbase-ads",name:"spendbase",title:"Spendbase Ads",tags:"Paid social, A/B testing",cat:"Advertising & Performance",bg:"#E9EFF8",img:"img/sb-cover-4.jpg",big:1},
+ {client:"Spendbase",head:"17,250 leads from Meta ads",tc:["#155DD3","#FFFFFF","Meta ads<br>for Spendbase"],id:"spendbase-ads",name:"spendbase",title:"Spendbase Ads",tags:"Paid social, A/B testing",cat:"Advertising & Performance",bg:"#E9EFF8",img:"img/sb-cover-4.jpg?v=2",big:1},
  {client:"Clowdey",head:"424 leads in ten weeks",tc:["#DD4B00","#FFE65A","Meta ads<br>for Clowdey"],id:"clowdey",name:"clowdey",title:"Clowdey",tags:"Brand launch, paid social",cat:"Advertising & Performance",bg:"#F0F0F0",big:1,img:"img/cl-cover-4.jpg"},
  {client:"Spendbase",head:"One system, three hiring rounds",tc:["#FDD61F","#111111","Hiring ads<br>for Spendbase"],id:"spendbase-hiring",name:"spendbase",title:"Spendbase Hiring Ads",tags:"Recruiting ads, concepts",cat:"Advertising & Performance",bg:"#E7EEF7",img:"img/hr-cover.jpg",big:1},
  {client:"LLM API",head:"One key to every LLM",tc:["#CFE2FF","#13151A","Conference kit<br>for LLM API"],id:"llm-api",name:"llm api",title:"LLM API",tags:"Booth, merch, print",cat:"Event & Print Design",bg:"#CFCFC9",big:0,img:"img/llm-stage.jpg"},
@@ -1845,7 +1845,7 @@ const DK=a=>`<div class="m one deck">${a.map((m,i)=>`<div class="dk" style="--i:
 const HL=(w,p)=>`<div class="hl"><span class="w">${w}</span> <span class="hp">${p}</span></div>`;
 const CH=(k,v,cls)=>`<div class="chip ${cls}"><small>${k}</small><b>${v}</b></div>`;
 const PCV={
- "spendbase-ads":{tag:"Performance ads",c:["#155DD3","#FFFFFF","#FFFFFF","#155DD3"],d:[2800,7600],h:HL("17,250 leads","from Meta ads")+DK([I("img/sb-c3-lime.jpg"),V("img/cv/sb-c2-v1"),I("img/sb-c3-green.jpg"),I("img/sb-c1-v1.jpg"),I("img/gallery/spendbase-aws-credits-pixel-game.jpg"),I("img/sb-c2-s.jpg"),I("img/sb-c1-v3.jpg"),I("img/sb-c2-v3.jpg"),V("img/cv/sb-c1-v2"),I("img/sb-c3-dark.jpg")])},
+ "spendbase-ads":{tag:"Performance ads",c:["#155DD3","#FFFFFF","#FFFFFF","#155DD3"],d:[2800,7600],h:HL("17,250 leads","from Meta ads")+DK([I("img/sb-c3-lime.jpg"),V("img/cv/sb-c2-v1"),I("img/sb-c3-green.jpg"),I("img/sb-c1-v1.jpg"),I("img/sb-pixel-start.jpg"),I("img/sb-c2-s.jpg"),I("img/sb-c1-v3.jpg"),I("img/sb-c2-v3.jpg"),V("img/cv/sb-c1-v2"),I("img/sb-c3-dark.jpg")])},
  "clowdey":{tag:"Brand launch",c:["#DD4B00","#FFE65A","#FFE65A","#DD4B00"],d:[2800,10400],h:HL("From zero to","424 leads")+SK([V("img/cv/cl-c2-v1")].concat(["aws-credits-boxes-orange", "aws-credits-bricks", "aws-credits-cto", "aws-credits-truck", "aws-credits-museum", "aws-credits-chatgpt", "aws-credits-3d-founder", "ai-on-aws-laptop", "aws-credits-cloche", "aws-credits-lost-found"].map(n=>I(`img/gallery/clowdey-${n}.jpg`))),"fanx")},
  "spendbase-hiring":{tag:"Recruiting ads",c:["#FDD61F","#111111","#111111","#FDD61F"],d:[2800,8000],h:HL("One system,","three hiring rounds")+SK(["05","06","09","01","20","26"].map(n=>I(`img/hr-${n}.jpg`)))},
  "llm-api":{tag:"Event & print",c:["#CFE2FF","#13151A","#13151A","#FFFFFF"],d:[2800,4600],h:HL("Conference kit,","from booth to merch")+`<div class="m frame">${V("img/cv/llm-hoodie","img/cv/llm-hoodie-poster.jpg")}</div>`},
@@ -1853,11 +1853,11 @@ const PCV={
  "sweetcode-lab":{tag:"Social media",c:["#F2E6D8","#13151A","#13151A","#F2E6D8"],d:[2800,1500,1500,1500],h:HL("Social media","for Sweetcode Lab")+`<div class="kin"><span class="k1">Posts</span><span class="k2">Carousels</span><span class="k3">Stories</span></div>`}};
 $("#grid").innerHTML=P.filter(p=>!p.wide&&!p.archived).map(p=>{const c=PCV[p.id],nm=p.tc[2].replace(/<br>/g," ");
  return `<a class="proj pc rv" href="#${p.id}">
- <div class="cover cv2 cv-${p.id}" data-s="-1" style="--c:${c.c[0]};--t:${c.c[1]};--pb:${c.c[2]};--pt:${c.c[3]}" role="img" aria-label="${nm} cover">${c.h}</div>
+ <div class="cover cv2 cv-${p.id}" data-s="1" style="--c:${c.c[0]};--t:${c.c[1]};--pb:${c.c[2]};--pt:${c.c[3]}" role="img" aria-label="${nm} cover">${c.h}</div>
  <div class="pc-cap"><span>${nm}</span></div>
  </a>`}).join("");
 (()=>{const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
- document.querySelectorAll("#grid .cv2").forEach((el,ix)=>{const id=[...el.classList].find(x=>x.startsWith("cv-")&&x!="cv2").slice(3),d=PCV[id].d;let s=-1,t=0,on=false;
+ document.querySelectorAll("#grid .cv2").forEach((el,ix)=>{const id=[...el.classList].find(x=>x.startsWith("cv-")&&x!="cv2").slice(3),d=PCV[id].d;let s=0,t=0,on=false;
   const vids=[...el.querySelectorAll("video")];
   const sk=[...el.querySelectorAll(".sk")],fx=!!el.querySelector(".fanx");let si=0,sv=0;
   const sLay=()=>{const n=sk.length;sk.forEach((c,k)=>{let r=(k-si+n*9)%n;if(r>n/2)r-=n;const old=+c.dataset.r||0;c.style.transition=Math.abs(r)>(fx?2:1)&&Math.abs(old)>(fx?2:1)?"none":"";c.dataset.r=r;c.style.transform=fx?(()=>{const g=r*14*Math.PI/180;return `translate(${(Math.sin(g)*120*16/9).toFixed(1)}%,${((1-Math.cos(g))*120).toFixed(1)}%) rotate(${r*14}deg) scale(${r?.84:1.14})`})():`translateX(${r*112}%) scale(${r?.82:1.08})`;c.style.opacity=Math.abs(r)>(fx?2:1)?0:1;c.style.zIndex=9-Math.abs(r)})};
@@ -1865,7 +1865,7 @@ $("#grid").innerHTML=P.filter(p=>!p.wide&&!p.archived).map(p=>{const c=PCV[p.id]
   const vsync=()=>vids.forEach(v=>{const want=on&&(v.dataset.at?+v.dataset.at==s:s>=1);if(want){if(!v.src)v.src=v.dataset.src;if(v.paused)v.play().catch(()=>{})}else if(!v.paused)v.pause()});
   const step=()=>{s=(s+1)%d.length;el.dataset.s=s;el.querySelectorAll(`video[data-at="${s}"]`).forEach(v=>{try{v.currentTime=0}catch(e){}});vsync();clearInterval(sv);if(sk.length&&s==1)sv=setInterval(()=>{si++;sLay()},fx?2000:1400);t=setTimeout(step,d[s])};
   if(RM){el.dataset.s=1;return}
-  new IntersectionObserver(([e])=>{if(e.isIntersecting&&!on){on=true;vsync();t=setTimeout(step,s<0?300+ix%2*900:0)}else if(!e.isIntersecting&&on){on=false;clearTimeout(t);clearInterval(sv);vsync()}},{threshold:.25}).observe(el)})})();
+  new IntersectionObserver(([e])=>{if(e.isIntersecting&&!on){on=true;vsync();step()}else if(!e.isIntersecting&&on){on=false;clearTimeout(t);clearInterval(sv);vsync()}},{threshold:.25}).observe(el)})})();
 
 /* services */
 const S=[["Performance ads","A/B tests, ad variations"],["AI creatives","faster ideas and variations"],["Social content","posts, carousels, Stories"],["Digital","landing pages, emails, decks"],["Events & print","conference materials, merch"]];
@@ -2124,7 +2124,7 @@ function renderSpendbaseV3(p,n){const d=SB;
  <a class="next" href="#${n.id}"><span><span class="c-lab">Next project</span><br><span class="lg">${(n.tc?n.tc[2].replace(/<br>/g," "):n.title).replace("&","&amp;")}</span></span><span class="n-go" aria-hidden="true">→</span></a></div>`}
 
 /* case v4: blue hero + sticky side index */
-const SBX={cover:"img/sb-cover-4.jpg",coverBg:"#E9EFF8",procT:"A testing system,<br>not one off banners",procL:"Every creative answered one question. Concepts got a global number, so a winner in one market could be tested in the next at low cost.",stepTools:[["Motion","Reels","TikTok"],["Figma","Claude"],["Figma","After Effects","Magnific"],["Meta Ads Manager"],["Motion","Meta Ads Manager"]],conT:"Three ideas that carried the account",conL:"Out of 463 creatives, about one in five earned real spend. These three patterns are behind most of the results.",cimg:["img/concept-1.jpg?v=4","img/concept-2.jpg?v=4","img/concept-3.jpg?v=4"],insL:"The habits this account built, and how I would bring them to the next team.",mine:[["Data over taste","Cost per lead decides what scales, not my favorite banner."],["Systems over one offs","Every creative answers one question, so winners travel between markets."],["Hook ≠ sale","If the hook works but the lead does not, I rework the offer, not the opening."],["AI for speed","Claude and Magnific get ideas to testable variants faster."]]};
+const SBX={cover:"img/sb-cover-4.jpg?v=2",coverBg:"#E9EFF8",procT:"A testing system,<br>not one off banners",procL:"Every creative answered one question. Concepts got a global number, so a winner in one market could be tested in the next at low cost.",stepTools:[["Motion","Reels","TikTok"],["Figma","Claude"],["Figma","After Effects","Magnific"],["Meta Ads Manager"],["Motion","Meta Ads Manager"]],conT:"Three ideas that carried the account",conL:"Out of 463 creatives, about one in five earned real spend. These three patterns are behind most of the results.",cimg:["img/concept-1.jpg?v=4","img/concept-2.jpg?v=4","img/concept-3.jpg?v=4"],insL:"The habits this account built, and how I would bring them to the next team.",mine:[["Data over taste","Cost per lead decides what scales, not my favorite banner."],["Systems over one offs","Every creative answers one question, so winners travel between markets."],["Hook ≠ sale","If the hook works but the lead does not, I rework the offer, not the opening."],["AI for speed","Claude and Magnific get ideas to testable variants faster."]]};
 Object.assign(SB,SBX);
 const CL={sub:"Launching a new brand on Meta from zero",cover:"img/cl-cover-4.jpg",coverBg:"#F0F0F0",bandBg:"#F0F0F0",
  kpi:[["424","leads in ten weeks"],["3.7×","cheaper leads after the first month"],["106","creatives launched"],["5","markets"]],
