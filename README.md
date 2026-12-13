@@ -1,4 +1,4 @@
-# Kateryna Bibik-Kundutska — Portfolio
+# Kateryna Bibik-Kundytska — Portfolio
 
 Performance Creative Designer | Marketing Designer.
 
