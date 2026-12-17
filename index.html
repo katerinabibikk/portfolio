@@ -1692,7 +1692,12 @@ header:not(.show){background:none!important;-webkit-backdrop-filter:none!importa
 .snd.on .snd-n{display:none}
 .snd.on .snd-b{display:inline-flex}
 .snd:hover{color:var(--accent)}
-.contact .xl{margin-bottom:clamp(24px,3.5vw,56px)}@media(max-width:760px){.tn .tm-phones{aspect-ratio:auto!important;height:auto!important;justify-content:flex-start!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;padding:32px 20vw!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tn .tm-phones::-webkit-scrollbar{display:none}.tn .tm-phones .tk-phone{flex:0 0 60vw;width:60vw!important;height:auto!important;max-height:none!important;scroll-snap-align:center;--pp:6px;--pr:36px}.tn .tm-phones .tk-phone>div{width:100%!important;height:auto!important;aspect-ratio:390/844}}.efl .hr-hero,.efl .hr-band{background:#ECE6DD}.efl .hr-row{align-items:flex-start}.efl .lka-cr{background-color:#141210}.lk-ix b{display:none!important}</style>
+.contact .xl{margin-bottom:clamp(24px,3.5vw,56px)}@media(max-width:760px){.tn .tm-phones{aspect-ratio:auto!important;height:auto!important;justify-content:flex-start!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;padding:32px 20vw!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tn .tm-phones::-webkit-scrollbar{display:none}.tn .tm-phones .tk-phone{flex:0 0 60vw;width:60vw!important;height:auto!important;max-height:none!important;scroll-snap-align:center;--pp:6px;--pr:36px}.tn .tm-phones .tk-phone>div{width:100%!important;height:auto!important;aspect-ratio:390/844}}.efl .hr-hero,.efl .hr-band{background:#ECE6DD}.efl .hr-row{align-items:flex-start}.efl .lka-cr{background-color:#141210}.lk-ix b{display:none!important}.tn .tn-dots i{cursor:pointer;position:relative}.tn .tn-dots i::after{content:"";position:absolute;inset:-10px -4px}.tn .tn-dots i:hover{background:rgba(11,94,63,.6)}.tn .tn-dots i.on:hover{background:#0B5E3F}.tn .tn-dots i:focus-visible{outline:2px solid #0B5E3F;outline-offset:4px}
+.tn .tu-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:44px;height:44px;border-radius:50%;border:1px solid rgba(11,94,63,.18);background:rgba(255,255,255,.9);color:#0B5E3F;font:400 26px/1 var(--sans);display:grid;place-items:center;padding:0 0 3px;cursor:pointer;box-shadow:0 6px 16px -8px rgba(11,34,32,.35);transition:background .3s,transform .3s cubic-bezier(.22,1,.36,1)}
+.tn .tu-nav:hover{background:#fff;transform:translateY(-50%) scale(1.06)}.tn .tu-nav:active{transform:translateY(-50%) scale(.96)}.tn .tu-nav:focus-visible{outline:2px solid #0B5E3F;outline-offset:3px}
+.tn .tu-prev{left:clamp(12px,3vw,40px)}.tn .tu-next{right:clamp(12px,3vw,40px)}.tn .tn-ui-stack{touch-action:pan-y;cursor:grab}
+@media(max-width:860px){.tn .tu-nav{width:36px;height:36px;font-size:22px;top:auto;bottom:10px;transform:none}.tn .tu-nav:hover,.tn .tu-nav:active{transform:none}.tn .tu-prev{left:16px}.tn .tu-next{right:16px}}
+@media(min-width:861px){.lka .lka-st{grid-template-columns:minmax(0,340px) repeat(3,minmax(0,1fr))}}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -2222,7 +2227,8 @@ function renderTuski(p,n){
      <div class="tu-b"><div class="tu-bar"><i style="--w:100%"></i></div>
       <div class="tu-grid">${[["Rows queued","4581",""],["✓ Valid","1592","g"],["✕ Invalid","126","r"],["~ Needs review","87","a"]].map(([a,b,c])=>`<div><span class="${c}">${a}</span><b data-to="${b}">0</b></div>`).join("")}</div></div></div>
    </div>
-   <div class="tn-dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div></figure>
+   <button type="button" class="tu-nav tu-prev" aria-label="Previous block">&#8249;</button><button type="button" class="tu-nav tu-next" aria-label="Next block">&#8250;</button>
+   <div class="tn-dots" role="group" aria-label="Choose a product block"><i class="on" role="button" tabindex="0" aria-label="Quality score"></i><i role="button" tabindex="0" aria-label="CSV check"></i><i role="button" tabindex="0" aria-label="Batch check"></i></div></figure>
   <figure class="tn-t tn-vblur rv"><span class="tn-label">Mobile</span>   <div class="tk-phone"><div><video src="img/tkv-mobhero.mp4" poster="img/tkv-mobhero.jpg" muted loop playsinline autoplay preload="none" aria-label="Mobile first screen, the walrus sorting emails"></video></div></div></figure>
  </div>
 
@@ -2263,13 +2269,13 @@ function renderTuski(p,n){
   <figure class="tn-t rv">${im("tk-cap-close.jpg","Close-up of the embroidered walrus on the cap")}</figure>
  </div>
 
- ${tx("Digital design","The product shows itself",["Score cards, CSV rows with verdicts and the API config look like the real product, on desktop and mobile."])}
+ ${tx("Digital design","The product shows itself",["Instead of abstract illustrations, the page shows the product in action: a quality score, an email list with results and the API setup, on desktop and mobile."])}
 
  <div class="tn-w"><div class="tn-t tm-phones rv">${["","14","28"].map((v,i)=>`<div class="tk-phone" style="--d:${i*120}ms"><div><video src="img/tkv-mob${v}.mp4" poster="img/tkv-mob${v}.jpg" muted loop playsinline preload="none" aria-label="Mobile version scrolling"></video></div></div>`).join("")}</div></div>
 
  <div class="tn-w"><figure class="tn-t tn-mon rv" aria-label="The redesigned Tuski site on a desktop monitor"><div class="tn-mon-d"><div class="tn-mon-s"><iframe src="img/tuski-after.html?v=mon" title="Tuski site, live" scrolling="no" tabindex="-1" aria-hidden="true"></iframe></div></div><div class="tn-mon-n"></div></figure></div>
 
- <section class="lk-st lk-end"><span class="lk-tag">Takeaways</span><p class="lk-big">Not a word on the page changed. <em>Only the visuals did</em>, and the product finally looks as precise as it works.</p></section>
+ <section class="lk-st lk-end"><span class="lk-tag">Takeaways</span><p class="lk-big">The text on the page stayed the same. <em>The new visual style</em> made it easier to read and showed the product the way it actually works.</p></section>
 
  <a class="next" href="#${n.id}"><span><span class="c-lab">Next project</span><br><span class="lg">${(n.tc?n.tc[2].replace(/<br>/g," "):n.title).replace("&","&amp;")}</span></span><span class="n-go" aria-hidden="true">→</span></a></div>`}
 function renderLLM(p,n){
@@ -2507,7 +2513,13 @@ addEventListener("hashchange",route);route();
  const show=i=>{const cs=[...box.querySelectorAll(".tu")],ds=[...box.querySelectorAll(".tn-dots i")];cs.forEach((c,k)=>c.classList.toggle("on",k===i));ds.forEach((d,k)=>d.classList.toggle("on",k===i));
   cs[i].querySelectorAll("[data-to]").forEach((b,k)=>{b.textContent="0";setTimeout(()=>count(b,+b.dataset.to),300+k*120)})};
  const loop=()=>{clearTimeout(tm);if(!vis||!document.body.contains(box))return;show(idx);idx=(idx+1)%3;tm=setTimeout(loop,5200)};
- new MutationObserver(()=>{const b=document.querySelector(".tn-sky:not(.tu-ok)");if(!b)return;b.classList.add("tu-ok");box=b;idx=0;
+ const go=i=>{clearTimeout(tm);i=(i+3)%3;show(i);idx=(i+1)%3;if(vis)tm=setTimeout(loop,9000)};
+ const cur=()=>{const cs=[...box.querySelectorAll(".tu")];return Math.max(0,cs.findIndex(c=>c.classList.contains("on")))};
+ const bind=b=>{b.querySelectorAll(".tn-dots i").forEach((d,k)=>{d.addEventListener("click",()=>go(k));d.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go(k)}})});
+  b.querySelector(".tu-prev").addEventListener("click",()=>go(cur()-1));b.querySelector(".tu-next").addEventListener("click",()=>go(cur()+1));
+  const st=b.querySelector(".tn-ui-stack");let x0=null;st.addEventListener("pointerdown",e=>{x0=e.clientX});st.addEventListener("pointerup",e=>{if(x0===null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40)go(cur()+(dx<0?1:-1))});
+  st.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});st.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)go(cur()+(dx<0?1:-1))})};
+ new MutationObserver(()=>{const b=document.querySelector(".tn-sky:not(.tu-ok)");if(!b)return;b.classList.add("tu-ok");box=b;idx=0;bind(b);
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){show(0);b.querySelectorAll("[data-to]").forEach(x=>x.textContent=(+x.dataset.to).toLocaleString("en-US"));return}
   new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)loop();else clearTimeout(tm)}),{threshold:.3}).observe(b)}).observe(document.body,{childList:true,subtree:true});
 })();
